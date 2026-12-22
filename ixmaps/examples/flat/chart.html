@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHART - symbols drawn at each place - ixmaps example</title>
+    <script src="https://cdn.jsdelivr.net/gh/gjrichter/ixmaps-flat@1/ixmaps.js"></script>
+    <style>
+        html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+        #map { width: 100%; height: 100%; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <script>
+        // CHART - bubbles sized by population (POP_2021, Eurostat LAU) at the centroid of the 80 German municipalities above 100,000 residents; centroids computed from the LAU geometry
+        var myMap = ixmaps.Map("map", { mapType: "VT_TONER_LITE", mode: "info", legend: "open", tools: false })
+        .view({ center: { lat: 51.2, lng: 10.4 }, zoom: 6 })
+        .options({ basemapopacity: 0.6, flushChartDraw: 1000000 });
+
+        myMap.layer("grossstaedte")
+            .data({ obj: [
+            {"name": "Berlin, Stadt", "pop": 3664088, "lat": 52.5015, "lon": 13.4019},
+            {"name": "Hamburg, Freie und Hansestadt", "pop": 1852478, "lat": 53.5446, "lon": 10.0266},
+            {"name": "München, Landeshauptstadt", "pop": 1488202, "lat": 48.1532, "lon": 11.547},
+            {"name": "Köln, Stadt", "pop": 1083498, "lat": 50.9457, "lon": 6.9733},
+            {"name": "Frankfurt am Main, Stadt", "pop": 764104, "lat": 50.1179, "lon": 8.644},
+            {"name": "Stuttgart, Landeshauptstadt", "pop": 630305, "lat": 48.7747, "lon": 9.1721},
+            {"name": "Düsseldorf, Stadt", "pop": 620523, "lat": 51.2353, "lon": 6.8105},
+            {"name": "Leipzig, Stadt", "pop": 597493, "lat": 51.3421, "lon": 12.3752},
+            {"name": "Dortmund, Stadt", "pop": 587696, "lat": 51.5161, "lon": 7.4749},
+            {"name": "Essen, Stadt", "pop": 582415, "lat": 51.4338, "lon": 7.0168},
+            {"name": "Bremen, Stadt", "pop": 566573, "lat": 53.1087, "lon": 8.7861},
+            {"name": "Dresden, Stadt", "pop": 556227, "lat": 51.0662, "lon": 13.7836},
+            {"name": "Hannover, Landeshauptstadt", "pop": 534049, "lat": 52.3794, "lon": 9.7698},
+            {"name": "Nürnberg", "pop": 515543, "lat": 49.4364, "lon": 11.079},
+            {"name": "Duisburg, Stadt", "pop": 495885, "lat": 51.4392, "lon": 6.7349},
+            {"name": "Bochum, Stadt", "pop": 364454, "lat": 51.47, "lon": 7.2251},
+            {"name": "Wuppertal, Stadt", "pop": 355004, "lat": 51.2507, "lon": 7.1689},
+            {"name": "Bielefeld, Stadt", "pop": 333509, "lat": 52.0109, "lon": 8.5407},
+            {"name": "Bonn, Stadt", "pop": 330579, "lat": 50.7056, "lon": 7.1098},
+            {"name": "Münster, Stadt", "pop": 316403, "lat": 51.9544, "lon": 7.6234},
+            {"name": "Mannheim, Universitätsstadt", "pop": 309721, "lat": 49.4992, "lon": 8.5007},
+            {"name": "Karlsruhe, Stadt", "pop": 308436, "lat": 49.0114, "lon": 8.4129},
+            {"name": "Augsburg", "pop": 295830, "lat": 48.3458, "lon": 10.8857},
+            {"name": "Wiesbaden, Landeshauptstadt", "pop": 278609, "lat": 50.0791, "lon": 8.2605},
+            {"name": "Mönchengladbach, Stadt", "pop": 259665, "lat": 51.1673, "lon": 6.4119},
+            {"name": "Gelsenkirchen, Stadt", "pop": 259105, "lat": 51.5539, "lon": 7.0712},
+            {"name": "Aachen, Stadt", "pop": 248878, "lat": 50.7594, "lon": 6.1099},
+            {"name": "Braunschweig, Stadt", "pop": 248561, "lat": 52.2756, "lon": 10.524},
+            {"name": "Kiel, Landeshauptstadt", "pop": 246601, "lat": 54.3246, "lon": 10.1322},
+            {"name": "Chemnitz, Stadt", "pop": 244401, "lat": 50.8262, "lon": 12.9118},
+            {"name": "Halle (Saale), Stadt", "pop": 237865, "lat": 51.4802, "lon": 11.9688},
+            {"name": "Magdeburg, Landeshauptstadt", "pop": 235775, "lat": 52.1165, "lon": 11.6416},
+            {"name": "Freiburg im Breisgau, Stadt", "pop": 230940, "lat": 47.9927, "lon": 7.8181},
+            {"name": "Krefeld, Stadt", "pop": 226844, "lat": 51.3453, "lon": 6.5795},
+            {"name": "Mainz, Stadt", "pop": 217123, "lat": 49.974, "lon": 8.2409},
+            {"name": "Lübeck, Hansestadt", "pop": 215846, "lat": 53.8722, "lon": 10.727},
+            {"name": "Erfurt, Stadt", "pop": 213692, "lat": 50.9832, "lon": 11.0201},
+            {"name": "Oberhausen, Stadt", "pop": 209566, "lat": 51.5127, "lon": 6.8472},
+            {"name": "Rostock, Hansestadt", "pop": 209061, "lat": 54.1473, "lon": 12.1429},
+            {"name": "Kassel, documenta-Stadt", "pop": 201048, "lat": 51.3112, "lon": 9.4595},
+            {"name": "Hagen, Stadt der FernUniversität", "pop": 188687, "lat": 51.3478, "lon": 7.4979},
+            {"name": "Potsdam, Stadt", "pop": 182112, "lat": 52.4261, "lon": 13.029},
+            {"name": "Saarbrücken, Landeshauptstadt", "pop": 179349, "lat": 49.2395, "lon": 7.007},
+            {"name": "Hamm, Stadt", "pop": 178967, "lat": 51.6653, "lon": 7.8239},
+            {"name": "Ludwigshafen am Rhein, Stadt", "pop": 172557, "lat": 49.4819, "lon": 8.3967},
+            {"name": "Mülheim an der Ruhr, Stadt", "pop": 170921, "lat": 51.4138, "lon": 6.8784},
+            {"name": "Oldenburg (Oldenburg), Stadt", "pop": 169605, "lat": 53.1448, "lon": 8.2249},
+            {"name": "Osnabrück, Stadt", "pop": 164223, "lat": 52.2775, "lon": 8.047},
+            {"name": "Leverkusen, Stadt", "pop": 163905, "lat": 51.0533, "lon": 7.0152},
+            {"name": "Solingen, Klingenstadt", "pop": 159193, "lat": 51.1624, "lon": 7.0662},
+            {"name": "Darmstadt, Wissenschaftsstadt", "pop": 159174, "lat": 49.8814, "lon": 8.6648},
+            {"name": "Heidelberg, Stadt", "pop": 158741, "lat": 49.4055, "lon": 8.6936},
+            {"name": "Herne, Stadt", "pop": 156940, "lat": 51.5377, "lon": 7.2085},
+            {"name": "Neuss, Stadt", "pop": 153109, "lat": 51.1732, "lon": 6.702},
+            {"name": "Regensburg", "pop": 152270, "lat": 49.0129, "lon": 12.1137},
+            {"name": "Paderborn, Stadt", "pop": 151864, "lat": 51.7301, "lon": 8.7543},
+            {"name": "Ingolstadt", "pop": 136952, "lat": 48.7553, "lon": 11.3943},
+            {"name": "Offenbach am Main, Stadt", "pop": 130892, "lat": 50.0909, "lon": 8.7807},
+            {"name": "Fürth", "pop": 128223, "lat": 49.4911, "lon": 10.9653},
+            {"name": "Würzburg", "pop": 126954, "lat": 49.7848, "lon": 9.941},
+            {"name": "Heilbronn, Universitätsstadt", "pop": 126458, "lat": 49.1527, "lon": 9.1824},
+            {"name": "Ulm, Universitätsstadt", "pop": 126405, "lat": 48.3906, "lon": 9.9501},
+            {"name": "Pforzheim, Stadt", "pop": 126016, "lat": 48.8764, "lon": 8.7123},
+            {"name": "Wolfsburg, Stadt", "pop": 123840, "lat": 52.4108, "lon": 10.785},
+            {"name": "Bottrop, Stadt", "pop": 117388, "lat": 51.5716, "lon": 6.9196},
+            {"name": "Göttingen, Stadt", "pop": 116845, "lat": 51.543, "lon": 9.9316},
+            {"name": "Reutlingen, Stadt", "pop": 116031, "lat": 48.4932, "lon": 9.1881},
+            {"name": "Bremerhaven, Stadt", "pop": 113557, "lat": 53.5384, "lon": 8.5869},
+            {"name": "Koblenz, Stadt", "pop": 113388, "lat": 50.3487, "lon": 7.5792},
+            {"name": "Erlangen", "pop": 112385, "lat": 49.5823, "lon": 10.9787},
+            {"name": "Bergisch Gladbach, Stadt", "pop": 111636, "lat": 50.9788, "lon": 7.1544},
+            {"name": "Remscheid, Stadt", "pop": 111516, "lat": 51.1828, "lon": 7.224},
+            {"name": "Jena, Stadt", "pop": 110731, "lat": 50.9243, "lon": 11.5868},
+            {"name": "Recklinghausen, Stadt", "pop": 110705, "lat": 51.6051, "lon": 7.2129},
+            {"name": "Trier, Stadt", "pop": 110674, "lat": 49.7629, "lon": 6.6552},
+            {"name": "Salzgitter, Stadt", "pop": 103866, "lat": 52.1244, "lon": 10.3707},
+            {"name": "Moers, Stadt", "pop": 103487, "lat": 51.4533, "lon": 6.62},
+            {"name": "Siegen, Universitätsstadt", "pop": 101943, "lat": 50.8811, "lon": 8.0112},
+            {"name": "Hildesheim, Stadt", "pop": 101055, "lat": 52.1446, "lon": 9.9437},
+            {"name": "Gütersloh, Stadt", "pop": 100664, "lat": 51.9176, "lon": 8.3932}
+        ], type: "json" })
+            .binding({ geo: "lat|lon", value: "pop", title: "name" })
+            .type("CHART|BUBBLE|SIZE|VALUES")
+            .style({ colorscheme: ["#2b6cb0"], fillopacity: 0.6, scale: 2.5, showdata: "true" })
+            .meta({ name: "ex-chart", tooltip: "<b>{{name}}</b><br>{{theme.item.data}}" })
+            .title("Population 2021, municipalities over 100,000")
+            .define();
+
+        // hover tooltips from the first paint (mode:"info" alone does not arm them)
+        myMap.then(function () { try { ixmaps.setMapTool("info"); } catch (e) {} });
+    </script>
+</body>
+</html>

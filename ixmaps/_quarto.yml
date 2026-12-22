@@ -3,6 +3,10 @@ project:
   title: "iXMaps Documentation"
   execute-dir: project
   output-dir: docs
+  resources:
+      - reference/chart-type-examples.html
+      - examples/flat/*.html
+      - examples/thumbs/*.webp
   render:
       - index.qmd
       - getting_started.qmd
@@ -16,6 +20,7 @@ project:
       - api_documentation.qmd
       - map_types.qmd
       - chart_type_grammar.qmd
+      - chart_type_examples.qmd
       - theme_type_tree.qmd
       - theme_styles.qmd
       - examples.qmd
@@ -78,6 +83,8 @@ website:
             text: "Visualization Types & Modifiers"
           - href: chart_type_grammar.qmd
             text: "Chart Type Grammar (schematic overview)"
+          - href: chart_type_examples.qmd
+            text: "Chart Type Examples (live maps)"
           - href: theme_type_tree.qmd
             text: "Theme Type Tree (schematic overview)"
           - href: theme_styles.qmd

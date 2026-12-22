@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart Type Examples &mdash; ixmaps</title>
+<style>
+  :root{
+    --paper: #f4f5f6; --paper-raised: #fbfcfc; --ink: #1c2521; --muted: #5b6862;
+    --line: #c9d3cb; --line-soft: #dde3de;
+    --choropleth: #2f6f74; --chart: #b5622b; --feature: #3f5d78; --dominant: #6a4c93; --compose: #a13d63;
+    --waffle: #c9b25a; --buffer: #a98a6b; --dot: #8f8f7a; --blank: #6b6b6b;
+    --code-bg: #e4e9e3;
+    --shadow: 0 1px 2px rgba(28,37,33,.06), 0 6px 20px -8px rgba(28,37,33,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper: #000000; --paper-raised: #111111; --ink: #e5ece7; --muted: #92a099;
+      --line: #2a3436; --line-soft: #202a2c;
+      --choropleth: #6bbabf; --chart: #e2905a; --feature: #7fa3c4; --dominant: #ab8ad4; --compose: #dd85a8;
+      --code-bg: #1c2426;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -10px rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper: #000000; --paper-raised: #111111; --ink: #e5ece7; --muted: #92a099;
+    --line: #2a3436; --line-soft: #202a2c; --choropleth: #6bbabf; --chart: #e2905a;
+    --feature: #7fa3c4; --dominant: #ab8ad4; --compose: #dd85a8; --code-bg: #1c2426;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -10px rgba(0,0,0,.5);
+  }
+  :root[data-theme="light"]{
+    --paper: #f4f5f6; --paper-raised: #fbfcfc; --ink: #1c2521; --muted: #5b6862;
+    --line: #c9d3cb; --line-soft: #dde3de; --choropleth: #2f6f74; --chart: #b5622b;
+    --feature: #3f5d78; --dominant: #6a4c93; --compose: #a13d63; --code-bg: #e4e9e3;
+    --shadow: 0 1px 2px rgba(28,37,33,.06), 0 6px 20px -8px rgba(28,37,33,.12);
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--paper); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  h1,h2,h3{ font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif; text-wrap: balance; margin: 0; }
+  code, .mono{ font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  a{ color: inherit; }
+  .wrap{ max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 80px; }
+
+  header.masthead{ padding: clamp(24px,5vw,48px) 0 20px; border-bottom: 1px solid var(--line); }
+  .eyebrow{ display:flex; align-items:center; gap:.6em; font-size:.78rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:14px; }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--chart); flex:none; }
+  h1.title{ font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight:600; letter-spacing:-.01em; }
+  h1.title em{ font-style:normal; background:linear-gradient(110deg, var(--feature), var(--choropleth)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  p.thesis{ max-width:64ch; color:var(--muted); font-size:1.05rem; margin-top:14px; }
+
+  nav.jump{ display:flex; flex-wrap:wrap; gap:8px 10px; padding:14px 0; border-bottom:1px solid var(--line-soft); font-size:.88rem; }
+  nav.jump a{ text-decoration:none; color:var(--muted); padding:3px 10px; border:1px solid var(--line-soft); border-radius:999px; }
+  nav.jump a:hover{ color:var(--ink); border-color:var(--line); }
+
+  section{ padding-top: 44px; }
+  .section-kicker{ font-size:.74rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  section h2{ font-size:1.6rem; font-weight:600; }
+  .section-dek{ max-width:64ch; color:var(--muted); margin:8px 0 22px; }
+
+  .kw{ font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-weight:600; padding:3px 10px; border-radius:6px;
+       background: color-mix(in srgb, var(--key) 16%, var(--paper-raised)); color:var(--key); display:inline-block; }
+
+  .grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:20px; }
+  .card{ display:flex; flex-direction:column; background:var(--paper-raised); border:1px solid var(--line); border-radius:10px;
+         box-shadow:var(--shadow); overflow:hidden; }
+  .card .thumb{ display:block; aspect-ratio:4/3; background:var(--line-soft); border-bottom:1px solid var(--line); }
+  .card .thumb img{ display:block; width:100%; height:100%; object-fit:cover; }
+  .card .thumb.empty{ display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:.82rem;
+                      letter-spacing:.04em; text-transform:uppercase;
+                      background-image:repeating-linear-gradient(135deg, transparent 0 10px, var(--line-soft) 10px 11px); }
+  .card.todo{ border-style:dashed; box-shadow:none; background:transparent; }
+  .card .body{ padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .card .flags{ font-size:.76rem; color:var(--muted); word-break:break-word; }
+  .card p{ margin:0; font-size:.92rem; }
+  .card .links{ margin-top:auto; padding-top:6px; display:flex; gap:14px; font-size:.86rem; }
+  .card .links a{ color:var(--key); text-decoration:none; font-weight:600; }
+  .card .links a:hover{ text-decoration:underline; }
+  .card .links a.quiet{ color:var(--muted); font-weight:500; }
+
+  footer{ margin-top:56px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:.86rem; max-width:80ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow"><span class="dot"></span> ixmaps-flat &nbsp;&middot;&nbsp; live examples &nbsp;&middot;&nbsp; 19 of 19 types</div>
+    <h1 class="title">Every type in the grammar, <em>one live map</em> each.</h1>
+    <p class="thesis">This page follows the Chart Type Grammar section by section. Each card shows a small map built with that type: click the thumbnail to open it, and view the page source to see the complete theme definition. The flag string under the name is the <code>type()</code> the example uses.</p>
+  </header>
+
+  <nav class="jump">
+    <a href="#toplevel">Three basic theme types</a>
+    <a href="#colormode">Color selection modes</a>
+    <a href="#chart-shapes">Chart sub-shapes</a>
+    <a href="#other-shapes">Waffle, buffer and the minimal primitives</a>
+    <a href="#box">Box</a>
+  </nav>
+
+  <section id="toplevel">
+    <div class="section-kicker">1 &middot; <a href="chart-type-grammar.html#toplevel" target="_blank" rel="noopener" style="text-decoration:none">same section in the grammar</a></div>
+    <h2>Three basic theme types</h2>
+    <p class="section-dek">The first thing the engine checks in a flag string decides what geometry gets drawn. One map for each.</p>
+    <div class="grid">
+      <article class="card" style="--key:var(--feature)"><a class="thumb" href="../examples/flat/feature.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/feature.webp" alt="Example map for FEATURE" width="640" height="480"></a><div class="body"><span class="kw">FEATURE</span><div class="flags mono">FEATURE</div><p>the map&#x27;s own geometry as-is, no classing: the 16 German federal states (NUTS1)</p><div class="links"><a href="../examples/flat/feature.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#toplevel" target="_blank" rel="noopener">Grammar</a></div></div></article>
+      <article class="card" style="--key:var(--choropleth)"><a class="thumb" href="../examples/flat/choropleth.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/choropleth.webp" alt="Example map for CHOROPLETH" width="640" height="480"></a><div class="body"><span class="kw">CHOROPLETH</span><div class="flags mono">FEATURE|CHOROPLETH|QUANTILE</div><p>population density 2021 of 11,001 German municipalities, 5 quantile classes</p><div class="links"><a href="../examples/flat/choropleth.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#toplevel" target="_blank" rel="noopener">Grammar</a></div></div></article>
+      <article class="card" style="--key:var(--chart)"><a class="thumb" href="../examples/flat/chart.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/chart.webp" alt="Example map for CHART" width="640" height="480"></a><div class="body"><span class="kw">CHART</span><div class="flags mono">CHART|BUBBLE|SIZE|VALUES</div><p>bubbles sized by population (POP_2021, Eurostat LAU) at the centroid of the 80 German municipalities above 100,000 residents; centroids computed from the LAU geometry</p><div class="links"><a href="../examples/flat/chart.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#toplevel" target="_blank" rel="noopener">Grammar</a></div></div></article>
+    </div>
+  </section>
+
+  <section id="colormode">
+    <div class="section-kicker">2 &middot; <a href="chart-type-grammar.html#colormode" target="_blank" rel="noopener" style="text-decoration:none">same section in the grammar</a></div>
+    <h2>Color selection modes</h2>
+    <p class="section-dek">How a map chooses its colors: classify a quantity, one color per category, pick a winner among several fields, or synthesize a color.</p>
+    <div class="grid">
+      <article class="card" style="--key:var(--choropleth)"><a class="thumb" href="../examples/flat/classes.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/classes.webp" alt="Example map for CLASSES" width="640" height="480"></a><div class="body"><span class="kw">CLASSES</span><div class="flags mono">FEATURE|CHOROPLETH|HEADTAIL</div><p>the same density data as the CHOROPLETH example, classed with head/tail breaks, which suits a heavy-tailed distribution</p><div class="links"><a href="../examples/flat/classes.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#colormode" target="_blank" rel="noopener">Grammar</a></div></div></article>
+      <article class="card" style="--key:var(--choropleth)"><a class="thumb" href="../examples/flat/categorical.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/categorical.webp" alt="Example map for CATEGORICAL" width="640" height="480"></a><div class="body"><span class="kw">CATEGORICAL</span><div class="flags mono">FEATURE|CHOROPLETH|CATEGORICAL</div><p>urban-rural typology (Eurostat URBN_TYPE) of the 401 German NUTS3 regions</p><div class="links"><a href="../examples/flat/categorical.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#colormode" target="_blank" rel="noopener">Grammar</a></div></div></article>
+      <article class="card" style="--key:var(--dominant)"><a class="thumb" href="../examples/flat/dominant.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/dominant.webp" alt="Example map for DOMINANT" width="640" height="480"></a><div class="body"><span class="kw">DOMINANT</span><div class="flags mono">CHOROPLETH|DOMINANT|SIMPLELEGEND</div><p>each region is colored by the employment sector that is largest within the region</p><div class="links"><a href="../examples/flat/dominant.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#colormode" target="_blank" rel="noopener">Grammar</a></div></div></article>
+      <article class="card" style="--key:var(--dominant)"><a class="thumb" href="../examples/flat/percentofmean.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/percentofmean.webp" alt="Example map for PERCENTOFMEAN / MEDIAN" width="640" height="480"></a><div class="body"><span class="kw">PERCENTOFMEAN / MEDIAN</span><div class="flags mono">CHOROPLETH|DOMINANT|PERCENTOFMEAN|SIMPLELEGEND</div><p>compares each age group with its own average over all regions: which group is over-represented here, rather than which is largest</p><div class="links"><a href="../examples/flat/percentofmean.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#colormode" target="_blank" rel="noopener">Grammar</a></div></div></article>
+      <article class="card" style="--key:var(--dominant)"><a class="thumb" href="../examples/flat/deviation.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/deviation.webp" alt="Example map for DEVIATION" width="640" height="480"></a><div class="body"><span class="kw">DEVIATION</span><div class="flags mono">CHOROPLETH|DEVIATION</div><p>GDP per inhabitant (PPS) of each region as a deviation from the average of all regions shown</p><div class="links"><a href="../examples/flat/deviation.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#colormode" target="_blank" rel="noopener">Grammar</a></div></div></article>
+      <article class="card" style="--key:var(--compose)"><a class="thumb" href="../examples/flat/composecolor.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/composecolor.webp" alt="Example map for COMPOSECOLOR" width="640" height="480"></a><div class="body"><span class="kw">COMPOSECOLOR</span><div class="flags mono">CHOROPLETH|COMPOSECOLOR|SIMPLELEGEND</div><p>the colors of three fields (agriculture red, industry green, services blue) are blended by their shares into one color per region</p><div class="links"><a href="../examples/flat/composecolor.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#colormode" target="_blank" rel="noopener">Grammar</a></div></div></article>
+    </div>
+  </section>
+
+  <section id="chart-shapes">
+    <div class="section-kicker">3 &middot; <a href="chart-type-grammar.html#chart-shapes" target="_blank" rel="noopener" style="text-decoration:none">same section in the grammar</a></div>
+    <h2>Chart sub-shapes</h2>
+    <p class="section-dek">What a CHART theme draws at each position.</p>
+    <div class="grid">
+      <article class="card" style="--key:var(--chart)"><a class="thumb" href="../examples/flat/bar.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/bar.webp" alt="Example map for BAR / BARS" width="640" height="480"></a><div class="body"><span class="kw">BAR / BARS</span><div class="flags mono">CHART|BAR|VALUES|SIMPLELEGEND</div><p>three bars per Italian region: the shares of children (0-14), working age (15-64) and older people (65+), 2024</p><div class="links"><a href="../examples/flat/bar.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#bar" target="_blank" rel="noopener">Grammar</a></div></div></article>
+      <article class="card" style="--key:var(--chart)"><a class="thumb" href="../examples/flat/pie.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/pie.webp" alt="Example map for PIE" width="640" height="480"></a><div class="body"><span class="kw">PIE</span><div class="flags mono">CHART|PIE|CATEGORICAL|AGGREGATE|GRIDSIZE|RECT|COUNT</div><p>road collisions 2023 in Great Britain, severity shares per grid cell (104,246 records aggregated)</p><div class="links"><a href="../examples/flat/pie.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#pie" target="_blank" rel="noopener">Grammar</a></div></div></article>
+      <article class="card" style="--key:var(--chart)"><a class="thumb" href="../examples/flat/bubble.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/bubble.webp" alt="Example map for BUBBLE / SQUARE / LABEL" width="640" height="480"></a><div class="body"><span class="kw">BUBBLE / SQUARE / LABEL</span><div class="flags mono">CHART|SQUARE|SIZE|VALUES</div><p>residents of each Italian region (2024) as squares sized by value; BUBBLE draws circles and LABEL draws the number as text, with the same sizing engine</p><div class="links"><a href="../examples/flat/bubble.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#points" target="_blank" rel="noopener">Grammar</a></div></div></article>
+      <article class="card" style="--key:var(--chart)"><a class="thumb" href="../examples/flat/symbol.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/symbol.webp" alt="Example map for SYMBOL" width="640" height="480"></a><div class="body"><span class="kw">SYMBOL</span><div class="flags mono">CHART|SYMBOL|PLOT|LINES|LASTPOP|NOCLIP|FIXSIZE</div><p>change in residents of each Italian region since 2014 (in %) as a small line plot (SYMBOL|PLOT|LINES) with a dot on the last year, 2024</p><div class="links"><a href="../examples/flat/symbol.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#symbol" target="_blank" rel="noopener">Grammar</a></div></div></article>
+      <article class="card" style="--key:var(--chart)"><a class="thumb" href="../examples/flat/vector.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/vector.webp" alt="Example map for VECTOR / BEZIER" width="640" height="480"></a><div class="body"><span class="kw">VECTOR / BEZIER</span><div class="flags mono">CHART|VECTOR|BEZIER|POINTER|FADEIN</div><p>the 27 largest changes of residence between Italian regions in 2025; arrow width follows the number of transfers</p><div class="links"><a href="../examples/flat/vector.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#vector" target="_blank" rel="noopener">Grammar</a></div></div></article>
+    </div>
+  </section>
+
+  <section id="other-shapes">
+    <div class="section-kicker">4 &middot; <a href="chart-type-grammar.html#other-shapes" target="_blank" rel="noopener" style="text-decoration:none">same section in the grammar</a></div>
+    <h2>Waffle, buffer and the minimal primitives</h2>
+    <p class="section-dek">The smaller building blocks beside the main chart shapes.</p>
+    <div class="grid">
+      <article class="card" style="--key:var(--waffle)"><a class="thumb" href="../examples/flat/waffle.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/waffle.webp" alt="Example map for WAFFLE" width="640" height="480"></a><div class="body"><span class="kw">WAFFLE</span><div class="flags mono">CHART|WAFFLE|WAFFLE100|SIMPLELEGEND</div><p>each Italian region as 100 squares, split by the shares of children, working age and older people (2024)</p><div class="links"><a href="../examples/flat/waffle.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#other-shapes" target="_blank" rel="noopener">Grammar</a></div></div></article>
+      <article class="card" style="--key:var(--buffer)"><a class="thumb" href="../examples/flat/buffer.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/buffer.webp" alt="Example map for BUFFER" width="640" height="480"></a><div class="body"><span class="kw">BUFFER</span><div class="flags mono">CHART|BUFFER|NOLEGEND</div><p>a circle with a fixed 25 km radius on the ground around each of the 80 German municipalities above 100,000 residents; it grows and shrinks with the map, unlike a bubble</p><div class="links"><a href="../examples/flat/buffer.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#other-shapes" target="_blank" rel="noopener">Grammar</a></div></div></article>
+      <article class="card" style="--key:var(--dot)"><a class="thumb" href="../examples/flat/dot.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/dot.webp" alt="Example map for DOT / QUAD" width="640" height="480"></a><div class="body"><span class="kw">DOT / QUAD</span><div class="flags mono">CHART|DOT|NOLEGEND</div><p>the 1,522 fatal road collisions of 2023 in Great Britain, one plain dot each; DOT and QUAD take no modifiers</p><div class="links"><a href="../examples/flat/dot.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#other-shapes" target="_blank" rel="noopener">Grammar</a></div></div></article>
+      <article class="card" style="--key:var(--blank)"><a class="thumb" href="../examples/flat/user.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/user.webp" alt="Example map for BLANK / USER" width="640" height="480"></a><div class="body"><span class="kw">BLANK / USER</span><div class="flags mono">CHART|USER|SIZE|DIFFERENCE|NONEGATIVE|NOLEGEND</div><p>arrows drawn by your own function (userdraw: arrowChart, and a rotated copy of it) for the change in residents 2014-2024: green up arrows where the population grew, red down arrows where it fell</p><div class="links"><a href="../examples/flat/user.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#other-shapes" target="_blank" rel="noopener">Grammar</a></div></div></article>
+    </div>
+  </section>
+
+  <section id="box">
+    <div class="section-kicker">5 &middot; <a href="chart-type-grammar.html#box" target="_blank" rel="noopener" style="text-decoration:none">same section in the grammar</a></div>
+    <h2>Box</h2>
+    <p class="section-dek">A shared frame around a chart, not just a rule.</p>
+    <div class="grid">
+      <article class="card" style="--key:var(--chart)"><a class="thumb" href="../examples/flat/box.html" target="_blank" rel="noopener"><img loading="lazy" src="../examples/thumbs/box.webp" alt="Example map for BOX" width="640" height="480"></a><div class="body"><span class="kw">BOX</span><div class="flags mono">CHART|BAR|BOX|BOTTOMTITLE|SIMPLELEGEND</div><p>the same age bars as the BAR example, each chart framed by a box with a title below (BOX|BOTTOMTITLE)</p><div class="links"><a href="../examples/flat/box.html" target="_blank" rel="noopener">Open map &#8599;</a><a class="quiet" href="chart-type-grammar.html#box" target="_blank" rel="noopener">Grammar</a></div></div></article>
+    </div>
+  </section>
+
+  <footer>
+    Each example is a single self-contained page using public data (Eurostat GISCO NUTS regions and LAU municipalities, Eurostat regional statistics on population, GDP and employment, ISTAT regional migration flows, and UK road-collision records hosted on the ixmaps-data repository) and the ixmaps-flat engine from the CDN. Thumbnails are captured automatically from the live pages.
+  </footer>
+
+</div>
+</body>
+</html>

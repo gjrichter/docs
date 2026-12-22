@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FEATURE - plain geometry - ixmaps example</title>
+    <script src="https://cdn.jsdelivr.net/gh/gjrichter/ixmaps-flat@1/ixmaps.js"></script>
+    <style>
+        html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+        #map { width: 100%; height: 100%; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <script>
+        // FEATURE - the map's own geometry as-is, no classing: the 16 German federal states (NUTS1)
+        var myMap = ixmaps.Map("map", { mapType: "VT_TONER_LITE", mode: "info", legend: "open", tools: false })
+        .view({ center: { lat: 51.2, lng: 10.4 }, zoom: 6 })
+        .options({ basemapopacity: 0.6, flushChartDraw: 1000000 });
+
+        myMap.layer("bundeslaender")
+            .data({ url: "https://gisco-services.ec.europa.eu/distribution/v2/nuts/topojson/NUTS_RG_60M_2021_4326_LEVL_1.json", type: "topojson" })
+            .filter('WHERE CNTR_CODE == "DE"')
+            .binding({ geo: "geometry", id: "NUTS_ID", title: "NUTS_NAME" })
+            .type("FEATURE")
+            .style({ colorscheme: ["#cfe3f5"], fillopacity: 0.6, linecolor: "#2b6cb0", linewidth: 1, showdata: "true" })
+            .meta({ name: "ex-feature", tooltip: "<b>{{NUTS_NAME}}</b>" })
+            .title("German federal states (NUTS1)")
+            .define();
+
+        // hover tooltips from the first paint (mode:"info" alone does not arm them)
+        myMap.then(function () { try { ixmaps.setMapTool("info"); } catch (e) {} });
+    </script>
+</body>
+</html>

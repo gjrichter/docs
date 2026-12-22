@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYMBOL - a plot at each place - ixmaps example</title>
+    <script src="https://cdn.jsdelivr.net/gh/gjrichter/ixmaps-flat@1/ixmaps.js"></script>
+    <style>
+        html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+        #map { width: 100%; height: 100%; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <script>
+        // SYMBOL - change in residents of each Italian region since 2014 (in %) as a small line plot (SYMBOL|PLOT|LINES) with a dot on the last year, 2024
+        // Data: Eurostat demo_r_pjangroup and demo_r_d2jan, Italian regions (NUTS2)
+        var myMap = ixmaps.Map("map", { mapType: "VT_TONER_LITE", mode: "info", legend: "open", tools: false })
+        .view({ center: { lat: 42.0, lng: 12.5 }, zoom: 6 })
+        .options({ basemapopacity: 0.6, flushChartDraw: 1000000 });
+
+        // context: the Italian regions (no value, no legend)
+        myMap.layer("italia")
+            .data({ url: "https://gisco-services.ec.europa.eu/distribution/v2/nuts/topojson/NUTS_RG_60M_2024_4326_LEVL_2.json", type: "topojson" })
+            .filter('WHERE CNTR_CODE == "IT"')
+            .binding({ geo: "geometry", id: "NUTS_ID", title: "NUTS_NAME" })
+            .type("FEATURE|NOLEGEND")
+            .style({ colorscheme: ["#eef1f4"], fillopacity: 0.7, linecolor: "#9fb0bc", linewidth: 0.6, showdata: "true" })
+            .meta({ name: "ex-base", tooltip: "{{NUTS_NAME}}" })
+            .define();
+
+        var DATA = [
+            {"name":"Piemonte","lat":45.05,"lon":7.95,"c2014":0.0,"c2015":-0.39,"c2016":-0.83,"c2017":-1.14,"c2018":-1.61,"c2019":-2.09,"c2020":-2.48,"c2021":-3.3,"c2022":-3.72,"c2023":-3.84,"c2024":-3.83},
+            {"name":"Valle d'Aosta","lat":45.74,"lon":7.42,"c2014":0.0,"c2015":-0.21,"c2016":-0.95,"c2017":-1.22,"c2018":-1.58,"c2019":-2.02,"c2020":-2.5,"c2021":-3.24,"c2022":-3.81,"c2023":-3.99,"c2024":-4.19},
+            {"name":"Liguria","lat":44.35,"lon":8.7,"c2014":0.0,"c2015":-0.69,"c2016":-1.43,"c2017":-1.83,"c2018":-2.45,"c2019":-3.0,"c2020":-3.51,"c2021":-3.91,"c2022":-4.5,"c2023":-4.6,"c2024":-4.5},
+            {"name":"Lombardia","lat":45.55,"lon":9.85,"c2014":0.0,"c2015":0.25,"c2016":0.29,"c2017":0.41,"c2018":0.58,"c2019":0.82,"c2020":0.99,"c2021":0.52,"c2022":0.13,"c2023":0.47,"c2024":0.83},
+            {"name":"Bolzano/Bozen","lat":46.65,"lon":11.55,"c2014":0.0,"c2015":0.51,"c2016":0.94,"c2017":1.56,"c2018":2.21,"c2019":2.9,"c2020":3.35,"c2021":3.79,"c2022":3.34,"c2023":3.64,"c2024":4.3},
+            {"name":"Trento","lat":46.07,"lon":11.12,"c2014":0.0,"c2015":0.26,"c2016":0.5,"c2017":0.65,"c2018":0.96,"c2019":1.29,"c2020":1.6,"c2021":1.0,"c2022":0.77,"c2023":1.15,"c2024":1.56},
+            {"name":"Veneto","lat":45.55,"lon":11.85,"c2014":0.0,"c2015":-0.06,"c2016":-0.31,"c2017":-0.46,"c2018":-0.51,"c2019":-0.43,"c2020":-0.54,"c2021":-0.73,"c2022":-1.18,"c2023":-1.14,"c2024":-1.09},
+            {"name":"Friuli-Venezia Giulia","lat":46.1,"lon":13.1,"c2014":0.0,"c2015":-0.27,"c2016":-0.72,"c2017":-0.99,"c2018":-1.13,"c2019":-1.19,"c2020":-1.53,"c2021":-1.92,"c2022":-2.48,"c2023":-2.51,"c2024":-2.48},
+            {"name":"Emilia-Romagna","lat":44.55,"lon":11.0,"c2014":0.0,"c2015":0.05,"c2016":0.07,"c2017":0.17,"c2018":0.31,"c2019":0.61,"c2020":0.72,"c2021":0.15,"c2022":-0.16,"c2023":0.12,"c2024":0.44},
+            {"name":"Toscana","lat":43.45,"lon":11.1,"c2014":0.0,"c2015":-0.14,"c2016":-0.48,"c2017":-0.61,"c2018":-0.86,"c2019":-1.15,"c2020":-1.38,"c2021":-1.37,"c2022":-2.17,"c2023":-2.2,"c2024":-2.24},
+            {"name":"Umbria","lat":42.95,"lon":12.5,"c2014":0.0,"c2015":-0.43,"c2016":-0.9,"c2017":-1.25,"c2018":-1.75,"c2019":-2.06,"c2020":-2.46,"c2021":-2.99,"c2022":-3.73,"c2023":-4.0,"c2024":-4.38},
+            {"name":"Marche","lat":43.4,"lon":13.1,"c2014":0.0,"c2015":-0.23,"c2016":-0.71,"c2017":-1.1,"c2018":-1.49,"c2019":-1.88,"c2020":-2.38,"c2021":-3.31,"c2022":-4.02,"c2023":-4.21,"c2024":-4.31},
+            {"name":"Lazio","lat":41.9,"lon":12.7,"c2014":0.0,"c2015":0.37,"c2016":0.66,"c2017":0.88,"c2018":0.88,"c2019":0.86,"c2020":0.55,"c2021":0.11,"c2022":-0.16,"c2023":-0.06,"c2024":-0.16},
+            {"name":"Abruzzo","lat":42.2,"lon":13.8,"c2014":0.0,"c2015":-0.31,"c2016":-0.8,"c2017":-1.2,"c2018":-1.79,"c2019":-2.2,"c2020":-2.71,"c2021":-3.68,"c2022":-4.06,"c2023":-4.31,"c2024":-4.54},
+            {"name":"Molise","lat":41.68,"lon":14.55,"c2014":0.0,"c2015":-0.48,"c2016":-0.92,"c2017":-1.44,"c2018":-2.02,"c2019":-2.91,"c2020":-3.96,"c2021":-5.95,"c2022":-6.63,"c2023":-7.11,"c2024":-7.57},
+            {"name":"Campania","lat":40.85,"lon":14.85,"c2014":0.0,"c2015":-0.14,"c2016":-0.38,"c2017":-0.62,"c2018":-0.86,"c2019":-1.25,"c2020":-1.73,"c2021":-3.24,"c2022":-3.24,"c2023":-3.5,"c2024":-3.77},
+            {"name":"Puglia","lat":41.05,"lon":16.5,"c2014":0.0,"c2015":-0.36,"c2016":-0.84,"c2017":-1.32,"c2018":-1.88,"c2019":-2.51,"c2020":-3.05,"c2021":-3.53,"c2022":-3.8,"c2023":-4.17,"c2024":-4.59},
+            {"name":"Basilicata","lat":40.5,"lon":16.1,"c2014":0.0,"c2015":-0.45,"c2016":-1.03,"c2017":-1.63,"c2018":-2.23,"c2019":-2.99,"c2020":-3.92,"c2021":-5.33,"c2022":-6.02,"c2023":-6.64,"c2024":-7.39},
+            {"name":"Calabria","lat":39.1,"lon":16.55,"c2014":0.0,"c2015":-0.33,"c2016":-0.77,"c2017":-1.18,"c2018":-1.73,"c2019":-2.36,"c2020":-3.27,"c2021":-4.99,"c2022":-5.25,"c2023":-5.7,"c2024":-6.11},
+            {"name":"Sicilia","lat":37.55,"lon":14.3,"c2014":0.0,"c2015":-0.27,"c2016":-0.74,"c2017":-1.27,"c2018":-1.97,"c2019":-2.64,"c2020":-3.3,"c2021":-4.13,"c2022":-4.13,"c2023":-4.52,"c2024":-4.85},
+            {"name":"Sardegna","lat":40.1,"lon":9.1,"c2014":0.0,"c2015":-0.24,"c2016":-0.61,"c2017":-0.95,"c2018":-1.3,"c2019":-1.83,"c2020":-2.48,"c2021":-3.78,"c2022":-3.94,"c2023":-4.5,"c2024":-4.97}
+        ];
+
+        myMap.layer("regioni")
+            .data({ obj: DATA, type: "json" })
+            .binding({ geo: "lat|lon", value: "c2014|c2015|c2016|c2017|c2018|c2019|c2020|c2021|c2022|c2023|c2024", title: "name" })
+            .type("CHART|SYMBOL|PLOT|LINES|LASTPOP|NOCLIP|FIXSIZE")
+            .style({ colorscheme: ["#2b6cb0"], normalsizevalue: "100", markersize: 2, scale: 0.2,
+                     xaxis: ["2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024"], showdata: "true" })
+            .meta({ name: "ex-symbol", tooltip: "<b>{{name}}</b><br>{{theme.item.chart}}" })
+            .title("Change in residents since 2014 (%)")
+            .define();
+
+        // hover tooltips from the first paint (mode:"info" alone does not arm them)
+        myMap.then(function () { try { ixmaps.setMapTool("info"); } catch (e) {} });
+    </script>
+</body>
+</html>

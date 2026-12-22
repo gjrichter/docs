@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VECTOR / BEZIER - connections between places - ixmaps example</title>
+    <script src="https://cdn.jsdelivr.net/gh/gjrichter/ixmaps-flat@1/ixmaps.js"></script>
+    <style>
+        html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+        #map { width: 100%; height: 100%; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <script>
+        // VECTOR / BEZIER - the 27 largest changes of residence between Italian regions in 2025; arrow width follows the number of transfers
+        // Data: ISTAT DCIS_MIGRAZIONI_1, changes of residence between regions 2025 (provisional), flows above 3,000
+        var myMap = ixmaps.Map("map", { mapType: "VT_TONER_LITE", mode: "info", legend: "open", tools: false })
+        .view({ center: { lat: 42.0, lng: 12.5 }, zoom: 6 })
+        .options({ basemapopacity: 0.6, flushChartDraw: 1000000 });
+
+        // context: the Italian regions (no value, no legend)
+        myMap.layer("italia")
+            .data({ url: "https://gisco-services.ec.europa.eu/distribution/v2/nuts/topojson/NUTS_RG_60M_2024_4326_LEVL_2.json", type: "topojson" })
+            .filter('WHERE CNTR_CODE == "IT"')
+            .binding({ geo: "geometry", id: "NUTS_ID", title: "NUTS_NAME" })
+            .type("FEATURE|NOLEGEND")
+            .style({ colorscheme: ["#eef1f4"], fillopacity: 0.7, linecolor: "#9fb0bc", linewidth: 0.6, showdata: "true" })
+            .meta({ name: "ex-base", tooltip: "{{NUTS_NAME}}" })
+            .define();
+
+        var FLOWS = [
+            {"origin":"Piemonte","dest":"Liguria","olat":45.05,"olon":7.95,"dlat":44.35,"dlon":8.7,"value":3262},
+            {"origin":"Piemonte","dest":"Lombardia","olat":45.05,"olon":7.95,"dlat":45.55,"dlon":9.85,"value":7132},
+            {"origin":"Liguria","dest":"Piemonte","olat":44.35,"olon":8.7,"dlat":45.05,"dlon":7.95,"value":3074},
+            {"origin":"Lombardia","dest":"Piemonte","olat":45.55,"olon":9.85,"dlat":45.05,"dlon":7.95,"value":8587},
+            {"origin":"Lombardia","dest":"Liguria","olat":45.55,"olon":9.85,"dlat":44.35,"dlon":8.7,"value":3510},
+            {"origin":"Lombardia","dest":"Veneto","olat":45.55,"olon":9.85,"dlat":45.55,"dlon":11.85,"value":4807},
+            {"origin":"Lombardia","dest":"Emilia-Romagna","olat":45.55,"olon":9.85,"dlat":44.55,"dlon":11.0,"value":7074},
+            {"origin":"Lombardia","dest":"Toscana","olat":45.55,"olon":9.85,"dlat":43.45,"dlon":11.1,"value":3234},
+            {"origin":"Lombardia","dest":"Lazio","olat":45.55,"olon":9.85,"dlat":41.9,"dlon":12.7,"value":3637},
+            {"origin":"Lombardia","dest":"Campania","olat":45.55,"olon":9.85,"dlat":40.85,"dlon":14.85,"value":3832},
+            {"origin":"Lombardia","dest":"Puglia","olat":45.55,"olon":9.85,"dlat":41.05,"dlon":16.5,"value":3667},
+            {"origin":"Lombardia","dest":"Sicilia","olat":45.55,"olon":9.85,"dlat":37.55,"dlon":14.3,"value":4969},
+            {"origin":"Veneto","dest":"Lombardia","olat":45.55,"olon":11.85,"dlat":45.55,"dlon":9.85,"value":5381},
+            {"origin":"Emilia-Romagna","dest":"Lombardia","olat":44.55,"olon":11.0,"dlat":45.55,"dlon":9.85,"value":6670},
+            {"origin":"Toscana","dest":"Lombardia","olat":43.45,"olon":11.1,"dlat":45.55,"dlon":9.85,"value":3369},
+            {"origin":"Lazio","dest":"Lombardia","olat":41.9,"olon":12.7,"dlat":45.55,"dlon":9.85,"value":4820},
+            {"origin":"Lazio","dest":"Campania","olat":41.9,"olon":12.7,"dlat":40.85,"dlon":14.85,"value":3887},
+            {"origin":"Campania","dest":"Lombardia","olat":40.85,"olon":14.85,"dlat":45.55,"dlon":9.85,"value":7987},
+            {"origin":"Campania","dest":"Emilia-Romagna","olat":40.85,"olon":14.85,"dlat":44.55,"dlon":11.0,"value":4729},
+            {"origin":"Campania","dest":"Toscana","olat":40.85,"olon":14.85,"dlat":43.45,"dlon":11.1,"value":3200},
+            {"origin":"Campania","dest":"Lazio","olat":40.85,"olon":14.85,"dlat":41.9,"dlon":12.7,"value":6861},
+            {"origin":"Puglia","dest":"Lombardia","olat":41.05,"olon":16.5,"dlat":45.55,"dlon":9.85,"value":5328},
+            {"origin":"Puglia","dest":"Emilia-Romagna","olat":41.05,"olon":16.5,"dlat":44.55,"dlon":11.0,"value":3852},
+            {"origin":"Calabria","dest":"Lombardia","olat":39.1,"olon":16.55,"dlat":45.55,"dlon":9.85,"value":4474},
+            {"origin":"Sicilia","dest":"Piemonte","olat":37.55,"olon":14.3,"dlat":45.05,"dlon":7.95,"value":3482},
+            {"origin":"Sicilia","dest":"Lombardia","olat":37.55,"olon":14.3,"dlat":45.55,"dlon":9.85,"value":7759},
+            {"origin":"Sicilia","dest":"Emilia-Romagna","olat":37.55,"olon":14.3,"dlat":44.55,"dlon":11.0,"value":3855}
+        ];
+
+        myMap.layer("flussi")
+            .data({ obj: FLOWS, type: "json" })
+            .binding({ position: "olat|olon", position2: "dlat|dlon", title: "dest" })
+            .type("CHART|VECTOR|BEZIER|POINTER|FADEIN")
+            .style({ colorscheme: ["#0b6fb8"], fillopacity: 0.8, sizefield: "value", scale: 1, sizepow: 1,
+                     normalsizevalue: "10000", rangescale: -7, showdata: "true" })
+            .meta({ name: "ex-vector", tooltip: "<b>{{origin}}</b> &rarr; <b>{{dest}}</b><br>{{value}} transfers (2025)" })
+            .title("Transfers of residence between regions, 2025")
+            .define();
+
+        // hover tooltips from the first paint (mode:"info" alone does not arm them)
+        myMap.then(function () { try { ixmaps.setMapTool("info"); } catch (e) {} });
+    </script>
+</body>
+</html>
